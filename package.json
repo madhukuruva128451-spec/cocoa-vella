@@ -1,0 +1,8 @@
+{
+  "name": "chocolate-shop",
+  "workspaces": ["client", "server"],
+  "scripts": {
+    "dev": "npm run dev --workspace=client",
+    "start-server": "npm run start --workspace=server"
+  }
+}
