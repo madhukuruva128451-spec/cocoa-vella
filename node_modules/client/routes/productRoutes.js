@@ -3,13 +3,17 @@ const router = express.Router();
 import Product from '../models/Product.js';
 
 router.get('/', async (req, res) => {
+  console.log('Inside GET /api/products handler');
   try {
     const products = await Product.find({});
+    console.log(`Found ${products.length} products`);
     res.json(products);
   } catch (error) {
+    console.error('Error fetching products:', error);
     res.status(500).json({ message: 'Server Error' });
   }
 });
+
 
 router.get('/:id', async (req, res) => {
   try {

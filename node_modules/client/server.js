@@ -22,6 +22,16 @@ const PORT = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 
+// Request logger
+app.use((req, res, next) => {
+  res.on('finish', () => {
+    console.log(`${req.method} ${req.url} ${res.statusCode}`);
+  });
+  next();
+});
+
+
+
 // Database connection
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/chocolateshop';
 
@@ -45,13 +55,23 @@ const distPath = path.join(__dirname, 'dist');
 app.use(express.static(distPath));
 
 // Catch-all to serve index.html for SPA
-app.get(/^(?!\/api).*/, (req, res) => {
+app.get(/.*/, (req, res) => {
+
+
+  // If request is for an API or has an extension, don't serve index.html
+  if (req.url.startsWith('/api') || req.url.includes('.')) {
+    console.log(`Not matching catch-all for: ${req.url}`);
+    return res.status(404).send('Not Found');
+  }
+  
+  console.log(`Serving index.html for: ${req.url}`);
   res.sendFile(path.resolve(distPath, 'index.html'), (err) => {
     if (err) {
       res.status(404).send('Frontend build not found. Please run "npm run build" in this directory.');
     }
   });
 });
+
 
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
