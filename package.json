@@ -1,8 +1,10 @@
 {
   "name": "chocolate-shop",
-  "workspaces": ["client", "server"],
+  "version": "1.0.0",
   "scripts": {
-    "dev": "npm run dev --workspace=client",
-    "start-server": "npm run start --workspace=server"
+    "dev": "npm run dev --prefix client",
+    "build": "npm run build --prefix client",
+    "start": "npm run server --prefix client",
+    "seed": "npm run seed --prefix client"
   }
-}
+}

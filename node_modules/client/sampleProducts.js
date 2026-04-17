@@ -1,6 +1,6 @@
 const generateSVG = (title, bgColor) => `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" style="background-color:${bgColor};"><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="48" fill="%23FFFFFF">${title}</text></svg>`;
 
-const sampleProducts = [
+export const sampleProducts = [
   {
     name: 'Classic Dark Truffle',
     description: 'A rich, decadent 70% dark chocolate truffle dusted with premium cocoa powder.',
@@ -45,4 +45,3 @@ const sampleProducts = [
   }
 ];
 
-module.exports = { sampleProducts };

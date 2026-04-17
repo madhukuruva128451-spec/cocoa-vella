@@ -1,6 +1,6 @@
-const mongoose = require('mongoose');
-const Product = require('./models/Product');
-const { sampleProducts } = require('./sampleProducts');
+import mongoose from 'mongoose';
+import Product from './models/Product.js';
+import { sampleProducts } from './sampleProducts.js';
 
 const MONGODB_URI = 'mongodb://127.0.0.1:27017/chocolateshop';
 
@@ -19,3 +19,4 @@ mongoose.connect(MONGODB_URI)
   console.error('Error seeding database:', err);
   process.exit(1);
 });
+

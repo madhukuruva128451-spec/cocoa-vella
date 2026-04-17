@@ -1,13 +1,19 @@
-const express = require('express');
-const mongoose = require('mongoose');
-const cors = require('cors');
-const path = require('path');
-require('dotenv').config();
+import express from 'express';
+import mongoose from 'mongoose';
+import cors from 'cors';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import dotenv from 'dotenv';
 
-const productRoutes = require('./routes/productRoutes');
-const orderRoutes = require('./routes/orderRoutes');
-const Product = require('./models/Product');
-const { sampleProducts } = require('./sampleProducts');
+dotenv.config();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+import productRoutes from './routes/productRoutes.js';
+import orderRoutes from './routes/orderRoutes.js';
+import Product from './models/Product.js';
+import { sampleProducts } from './sampleProducts.js';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -35,17 +41,14 @@ app.use('/api/products', productRoutes);
 app.use('/api/orders', orderRoutes);
 
 // Serve static assets in production
-// We check for the existence of the dist folder to avoid errors
-const distPath = path.join(__dirname, '../client/dist');
+const distPath = path.join(__dirname, 'dist');
 app.use(express.static(distPath));
 
 // Catch-all to serve index.html for SPA
-// Using a regex that doesn't conflict with Express 5's path-to-regexp and excludes /api routes
 app.get(/^(?!\/api).*/, (req, res) => {
   res.sendFile(path.resolve(distPath, 'index.html'), (err) => {
     if (err) {
-      // If index.html is missing, just send a basic message
-      res.status(404).send('Frontend build not found. Please run "npm run build" in the client directory.');
+      res.status(404).send('Frontend build not found. Please run "npm run build" in this directory.');
     }
   });
 });
@@ -53,4 +56,3 @@ app.get(/^(?!\/api).*/, (req, res) => {
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
 });
-
